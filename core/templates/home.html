@@ -1,0 +1,62 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home | SkillForge AI{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-left">
+
+        <span class="section-eyebrow">
+            YOUR PERSONAL AI CAREER MENTOR
+        </span>
+
+        <h1>
+            Learn Smarter.<br>
+            Build Skills.<br>
+            Get Hired.
+        </h1>
+
+        <p>
+            SkillForge AI is your personal AI career mentor that creates
+            personalized learning paths, tracks your progress,
+            evaluates your skills, and helps you become job-ready.
+        </p>
+
+        <div class="hero-buttons">
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'dashboard' %}" class="btn">
+                    Go to Dashboard
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'register' %}" class="btn">
+                    Get Started
+                </a>
+
+                <a href="{% url 'login' %}" class="btn-outline">
+                    Login
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <div class="hero-right">
+
+        <img src="{% static 'images/hero.png' %}"
+             alt="SkillForge AI Learning Platform">
+
+    </div>
+
+</section>
+
+{% endblock %}

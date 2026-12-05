@@ -1,0 +1,116 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ assessment.title }} | SkillForge AI{% endblock %}
+
+{% block content %}
+
+<section class="assessment-page">
+
+    <div class="assessment-container">
+
+        <div class="assessment-header">
+            <span class="section-eyebrow">TEST YOUR KNOWLEDGE</span>
+
+            <h1>{{ assessment.title }}</h1>
+
+            <p>
+                Answer all the questions and submit your assessment
+                to evaluate your understanding.
+            </p>
+
+            <div class="passing-score">
+                <span>Passing Score</span>
+                <strong>{{ assessment.passing_score }}%</strong>
+            </div>
+        </div>
+
+        <form method="POST" class="assessment-form">
+
+            {% csrf_token %}
+
+            {% for question in questions %}
+
+                <div class="question-card">
+
+                    <div class="question-heading">
+                        <span class="question-number">
+                            QUESTION {{ forloop.counter }}
+                        </span>
+
+                        <h3>{{ question.question }}</h3>
+                    </div>
+
+                    <div class="answer-options">
+
+                        <label class="answer-option">
+                            <input
+                                type="radio"
+                                name="question_{{ question.id }}"
+                                value="A"
+                                required
+                            >
+                            <span class="option-letter">A</span>
+                            <span>{{ question.option_a }}</span>
+                        </label>
+
+                        <label class="answer-option">
+                            <input
+                                type="radio"
+                                name="question_{{ question.id }}"
+                                value="B"
+                            >
+                            <span class="option-letter">B</span>
+                            <span>{{ question.option_b }}</span>
+                        </label>
+
+                        <label class="answer-option">
+                            <input
+                                type="radio"
+                                name="question_{{ question.id }}"
+                                value="C"
+                            >
+                            <span class="option-letter">C</span>
+                            <span>{{ question.option_c }}</span>
+                        </label>
+
+                        <label class="answer-option">
+                            <input
+                                type="radio"
+                                name="question_{{ question.id }}"
+                                value="D"
+                            >
+                            <span class="option-letter">D</span>
+                            <span>{{ question.option_d }}</span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty-message">
+                    <h3>No Questions Available</h3>
+                    <p>
+                        This assessment does not contain any questions yet.
+                    </p>
+                </div>
+
+            {% endfor %}
+
+            {% if questions %}
+                <div class="assessment-submit">
+                    <button type="submit" class="primary-btn">
+                        Submit Assessment →
+                    </button>
+                </div>
+            {% endif %}
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

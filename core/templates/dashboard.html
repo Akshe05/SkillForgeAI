@@ -1,0 +1,277 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | SkillForge AI{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-page">
+
+    <!-- WELCOME HEADER -->
+    <div class="dashboard-header">
+        <div>
+            <p class="section-eyebrow">YOUR LEARNING SPACE</p>
+            <h1>
+                Welcome, {{ request.user.first_name|default:request.user.username }}!
+            </h1>
+            <p>Keep learning, keep improving, and move closer to your career goals.</p>
+        </div>
+
+        <a href="{% url 'profile_setup' %}" class="secondary-btn">
+            Edit Profile
+        </a>
+    </div>
+
+
+    <!-- PROFILE SUMMARY -->
+    <section class="dashboard-section">
+
+        <div class="section-heading">
+            <h2>Your Learning Profile</h2>
+            <p>Your current learning preferences and career target.</p>
+        </div>
+
+        <div class="dashboard-grid profile-grid">
+
+            <div class="dashboard-card">
+                <span class="card-label">Career Goal</span>
+                <h3>{{ profile.target_role }}</h3>
+            </div>
+
+            <div class="dashboard-card">
+                <span class="card-label">Current Level</span>
+                <h3>{{ profile.current_level }}</h3>
+            </div>
+
+            <div class="dashboard-card">
+                <span class="card-label">Weekly Goal</span>
+                <h3>{{ profile.weekly_goal }} Hours</h3>
+            </div>
+
+            <div class="dashboard-card">
+                <span class="card-label">Learning Mode</span>
+                <h3>{{ profile.get_learning_mode_display }}</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LEARNING PROGRESS -->
+    <section class="dashboard-section">
+
+        <div class="section-heading">
+            <h2>Learning Progress</h2>
+            <p>Track how much of your learning path you have completed.</p>
+        </div>
+
+        <div class="dashboard-card progress-card">
+
+            <div class="progress-summary">
+                <div>
+                    <span class="card-label">Completed Lessons</span>
+                    <h3>{{ completed_lessons }} / {{ total_lessons }}</h3>
+                </div>
+
+                <span class="progress-percentage">
+                    {{ progress_percentage }}%
+                </span>
+            </div>
+
+            <div class="progress-container">
+                <div
+                    class="progress-bar"
+                    style="width: {{ progress_percentage }}%;"
+                ></div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- WEEKLY LEARNING GOAL -->
+    <section class="dashboard-section">
+
+        <div class="section-heading">
+            <h2>Weekly Learning Goal</h2>
+            <p>Stay consistent with your planned learning hours.</p>
+        </div>
+
+        <div class="dashboard-card progress-card">
+
+            <div class="progress-summary">
+
+                <div>
+                    <span class="card-label">Weekly Target</span>
+                    <h3>{{ profile.weekly_goal }} Hours</h3>
+
+                    <p class="progress-detail">
+                        Completed: {{ weekly_hours }} hours
+                        {{ weekly_remaining_minutes }} minutes
+                    </p>
+                </div>
+
+                <span class="progress-percentage">
+                    {{ weekly_goal_percentage }}%
+                </span>
+
+            </div>
+
+            <div class="progress-container">
+                <div
+                    class="progress-bar weekly-progress-bar"
+                    style="width: {{ weekly_goal_percentage }}%;"
+                ></div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTINUE LEARNING -->
+    <section class="dashboard-section">
+
+        <div class="section-heading">
+            <h2>Continue Learning</h2>
+            <p>Pick up where you left off.</p>
+        </div>
+
+        <div class="dashboard-card learning-card">
+
+            {% if learning_path_completed %}
+
+                <span class="status-label completed-label">
+                    Learning Path Completed
+                </span>
+
+                <h3>Congratulations!</h3>
+
+                <p>
+                    You have completed all the lessons
+                    in your learning path. Keep revising
+                    and strengthening your skills.
+                </p>
+
+                <a href="{% url 'learning_path' %}" class="primary-btn">
+                    Review Learning Path →
+                </a>
+
+            {% elif current_lesson %}
+
+                <span class="status-label active-label">
+                    Continue Your Journey
+                </span>
+
+                <h3>{{ current_lesson.title }}</h3>
+
+                <p>
+                    Continue where you left off and
+                    make progress towards your career goal.
+                </p>
+
+                <a
+                    href="{% url 'lesson_detail' current_lesson.id %}"
+                    class="primary-btn"
+                >
+                    Continue Learning →
+                </a>
+
+            {% else %}
+
+                <h3>Ready to Begin?</h3>
+
+                <p>
+                    No lesson is currently in progress.
+                    Explore your learning path to get started.
+                </p>
+
+                <a href="{% url 'learning_path' %}" class="primary-btn">
+                    Explore Learning Path →
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <!-- LEARNING STREAK -->
+    <section class="dashboard-section">
+
+        <div class="dashboard-card streak-card">
+
+            <div class="streak-icon">🔥</div>
+
+            <div>
+                <span class="card-label">Your Learning Streak</span>
+
+                <h2>{{ streak_days }} Day Streak</h2>
+
+                {% if streak_days == 0 %}
+
+                    <p>
+                        Start learning today to begin your streak!
+                    </p>
+
+                {% elif streak_days == 1 %}
+
+                    <p>
+                        Great start! Keep learning tomorrow.
+                    </p>
+
+                {% else %}
+
+                    <p>
+                        Amazing! Keep your {{ streak_days }}
+                        day streak going!
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LEARNING PATH -->
+    <section class="dashboard-section">
+
+        <div class="section-heading">
+            <h2>Your Learning Path</h2>
+            <p>Your roadmap towards your selected career.</p>
+        </div>
+
+        {% if learning_path %}
+
+            <div class="dashboard-card learning-path-card">
+
+                <div>
+                    <span class="card-label">Recommended Roadmap</span>
+                    <h3>{{ learning_path.title }}</h3>
+                </div>
+
+                <a href="{% url 'learning_path' %}" class="secondary-btn">
+                    View Learning Path →
+                </a>
+
+            </div>
+
+        {% else %}
+
+            <div class="dashboard-card">
+                <p>Your learning path has not been created yet.</p>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</section>
+
+{% endblock %}

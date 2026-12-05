@@ -1,0 +1,127 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Learning Path | SkillForge AI{% endblock %}
+
+{% block content %}
+
+<section class="learning-page">
+
+    <div class="learning-header">
+        <span class="section-eyebrow">YOUR LEARNING JOURNEY</span>
+
+        <h1>{{ learning_path.title }}</h1>
+
+        <p class="learning-subtitle">
+            Follow your learning journey step by step.
+            Build your skills one lesson at a time.
+        </p>
+    </div>
+
+    {% for module in modules %}
+
+        <div class="module-card">
+
+            <div class="module-header">
+                <div>
+                    <span class="module-label">
+                        MODULE {{ module.order }}
+                    </span>
+
+                    <h2>{{ module.title }}</h2>
+
+                    {% if module.description %}
+                        <p>{{ module.description }}</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="lesson-list">
+
+                {% for lesson in module.lessons.all %}
+
+                    {% for progress in lesson.user_progress.all %}
+
+                        <div class="lesson-card">
+
+                            <div class="lesson-info">
+                                <h3>
+                                    <span class="lesson-number">
+                                        {{ lesson.order }}.
+                                    </span>
+                                    {{ lesson.title }}
+                                </h3>
+
+                                <p>
+                                    <span class="lesson-duration">
+                                        {{ lesson.estimated_minutes }} minutes
+                                    </span>
+                                </p>
+                            </div>
+
+                            <div class="lesson-status">
+
+                                {% if profile.learning_mode == "flexible" %}
+
+                                    <a href="{% url 'lesson_detail' lesson.id %}"
+                                       class="lesson-btn">
+                                        Open Lesson
+                                    </a>
+
+                                {% elif progress.status == "completed" %}
+
+                                    <span class="status completed">
+                                        ✓ Completed
+                                    </span>
+
+                                    <a href="{% url 'lesson_detail' lesson.id %}"
+                                       class="lesson-btn">
+                                        Review
+                                    </a>
+
+                                {% elif progress.status == "learning" %}
+
+                                    <span class="status learning">
+                                        ● Learning
+                                    </span>
+
+                                    <a href="{% url 'lesson_detail' lesson.id %}"
+                                       class="lesson-btn">
+                                        Continue
+                                    </a>
+
+                                {% else %}
+
+                                    <span class="status locked">
+                                        🔒 Locked
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty-message">
+            <h3>No Modules Available Yet</h3>
+            <p>
+                Your learning path does not contain any modules yet.
+                Check back soon!
+            </p>
+        </div>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

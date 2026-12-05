@@ -1,0 +1,152 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ lesson.title }} | SkillForge AI{% endblock %}
+
+{% block content %}
+
+<section class="lesson-page">
+
+    <div class="lesson-container">
+
+        <div class="lesson-header">
+            <span class="section-eyebrow">LEARNING MODULE</span>
+
+            <h1>{{ lesson.title }}</h1>
+
+            <p class="lesson-duration">
+                <span>⏱</span>
+                Estimated time: {{ lesson.estimated_minutes }} minutes
+            </p>
+        </div>
+
+        <div class="lesson-content-card">
+
+            <h2>Lesson Content</h2>
+
+            <div class="lesson-content">
+                {{ lesson.content }}
+            </div>
+
+        </div>
+
+        {% if lesson.video_url %}
+
+            <div class="lesson-video-card">
+                <h2>Additional Learning Resource</h2>
+
+                <p>Watch the video to understand this topic better.</p>
+
+                <a href="{{ lesson.video_url }}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="video-btn">
+                    Watch Lesson Video ↗
+                </a>
+            </div>
+
+        {% endif %}
+
+        <div class="lesson-progress-card">
+
+            <div class="lesson-progress-header">
+                <h2>Your Learning Progress</h2>
+
+                <span class="status-badge
+                    {% if progress.status == 'completed' %}
+                        completed
+                    {% elif progress.status == 'learning' %}
+                        learning
+                    {% else %}
+                        locked
+                    {% endif %}">
+                    {{ progress.get_status_display }}
+                </span>
+            </div>
+
+            {% if progress.status == "locked" %}
+
+                <form method="POST"
+                      action="{% url 'start_lesson' lesson.id %}">
+                    {% csrf_token %}
+
+                    <button type="submit" class="primary-btn">
+                        Start Lesson
+                    </button>
+                </form>
+
+            {% elif progress.status == "learning" %}
+
+                {% if active_session %}
+
+                    <div class="learning-reminder">
+                        <strong>⏱ Learning session is active</strong>
+
+                        <p>
+                            Don't forget to click
+                            <strong>Finish Learning</strong>
+                            when you are done studying. This helps us
+                            accurately track your learning time and streak.
+                        </p>
+                    </div>
+
+                    <form method="POST"
+                          action="{% url 'end_learning_session' lesson.id %}">
+                        {% csrf_token %}
+
+                        <button type="submit" class="finish-btn">
+                            Finish Learning
+                        </button>
+                    </form>
+
+                {% else %}
+
+                    <p class="learning-message">
+                        📖 You are currently learning this lesson.
+                    </p>
+
+                    <form method="POST"
+                          action="{% url 'start_lesson' lesson.id %}">
+                        {% csrf_token %}
+
+                        <button type="submit" class="primary-btn">
+                            Start Learning Session
+                        </button>
+                    </form>
+
+                {% endif %}
+
+            {% elif progress.status == "completed" %}
+
+                <p class="completed-message">
+                    ✓ You have completed this lesson.
+                </p>
+
+            {% endif %}
+
+            <div class="lesson-stats">
+
+                <div class="lesson-stat">
+                    <span class="stat-label">Assessment Attempts</span>
+                    <strong>{{ progress.attempts }}</strong>
+                </div>
+
+                <div class="lesson-stat">
+                    <span class="stat-label">Latest Score</span>
+                    <strong>{{ progress.score }}%</strong>
+                </div>
+
+            </div>
+
+            <a href="{% url 'take_assessment' lesson.id %}"
+               class="assessment-btn">
+                Take Assessment →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

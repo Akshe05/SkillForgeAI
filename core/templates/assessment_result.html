@@ -1,0 +1,140 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Assessment Result | SkillForge AI{% endblock %}
+
+{% block content %}
+
+<section class="assessment-result-page">
+
+    <div class="assessment-result-container">
+
+        <div class="result-header">
+            <span class="section-eyebrow">ASSESSMENT SUMMARY</span>
+
+            <h1>Assessment Result</h1>
+            <h2>{{ lesson.title }}</h2>
+        </div>
+
+        {% if score >= assessment.passing_score %}
+
+            <div class="result-status result-passed">
+                <span class="result-icon">🎉</span>
+                <h2>Congratulations!</h2>
+                <p>You passed the assessment.</p>
+                <span class="result-label">Lesson Completed</span>
+            </div>
+
+        {% else %}
+
+            <div class="result-status result-failed">
+                <span class="result-icon">📚</span>
+                <h2>Keep Practicing!</h2>
+                <p>You did not reach the passing score.</p>
+                <span class="result-label">More Practice Needed</span>
+            </div>
+
+        {% endif %}
+
+        <div class="result-score-card">
+
+            <div class="score-display">
+                <span class="stat-label">Your Score</span>
+                <strong>{{ score }}%</strong>
+            </div>
+
+            <div class="result-stats">
+
+                <div class="result-stat">
+                    <span class="stat-label">Correct Answers</span>
+                    <strong>
+                        {{ correct_answers }} / {{ total_questions }}
+                    </strong>
+                </div>
+
+                <div class="result-stat">
+                    <span class="stat-label">Attempts</span>
+                    <strong>{{ progress.attempts }}</strong>
+                </div>
+
+                <div class="result-stat">
+                    <span class="stat-label">Passing Score</span>
+                    <strong>{{ assessment.passing_score }}%</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        {% if score >= assessment.passing_score %}
+
+            <div class="result-message">
+                <h3>Great work!</h3>
+
+                <p>
+                    You have successfully completed this lesson.
+                    Keep building your skills by moving forward.
+                </p>
+            </div>
+
+            {% if next_lesson %}
+
+                <a href="{% url 'lesson_detail' next_lesson.id %}"
+                   class="primary-btn">
+                    Continue to Next Lesson →
+                </a>
+
+            {% else %}
+
+                <div class="module-complete-message">
+                    <span>🏆</span>
+                    <h3>Module Completed!</h3>
+                    <p>
+                        You have completed all lessons in this module.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        {% else %}
+
+            <div class="result-message">
+                <h3>Don't give up!</h3>
+
+                <p>
+                    Review the lesson material and try the assessment again.
+                    Every attempt is an opportunity to improve.
+                </p>
+            </div>
+
+            <a href="{% url 'lesson_detail' lesson.id %}"
+               class="assessment-btn">
+                Back to Lesson
+            </a>
+
+        {% endif %}
+
+        {% if latest_recommendation %}
+
+            <div class="ai-recommendation-card">
+
+                <div class="ai-recommendation-header">
+                    <span class="ai-icon">🤖</span>
+
+                    <div>
+                        <span class="section-eyebrow">PERSONALIZED GUIDANCE</span>
+                        <h2>AI Recommendation</h2>
+                    </div>
+                </div>
+
+                <p>{{ latest_recommendation.message }}</p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

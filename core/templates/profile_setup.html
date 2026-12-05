@@ -1,0 +1,159 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Complete Your Profile | SkillForge AI{% endblock %}
+
+{% block content %}
+
+<section class="auth-section profile-section">
+
+    <div class="auth-card profile-card">
+
+        <div class="auth-heading">
+            <span class="auth-icon">SF</span>
+            <h2>Build Your Learning Profile</h2>
+            <p>
+                Tell us about your career goals so SkillForge AI
+                can create a learning journey suited to you.
+            </p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" class="auth-form">
+
+            {% csrf_token %}
+
+            <!-- CAREER GOAL -->
+            <div class="form-group">
+
+                <label for="target_role">Career Goal</label>
+
+                <select name="target_role" id="target_role" required>
+
+                    <option value="ML Developer">ML Developer</option>
+                    <option value="Web Developer">Web Developer</option>
+                    <option value="Test Engineer">Test Engineer</option>
+                    <option value="Frontend Developer">Frontend Developer</option>
+                    <option value="Data Analyst">Data Analyst</option>
+                    <option value="AI Engineer">AI Engineer</option>
+                    <option value="Cyber Security Officer">Cyber Security Officer</option>
+                    <option value="Game Developer">Game Developer</option>
+                    <option value="Accounts Manager">Accounts Manager</option>
+                    <option value="Cloud Engineer">Cloud Engineer</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- CURRENT LEVEL -->
+            <div class="form-group">
+
+                <label for="current_level">Current Skill Level</label>
+
+                <select name="current_level" id="current_level" required>
+
+                    <option value="Foundation">Foundation</option>
+                    <option value="Project Builder">Project Builder</option>
+                    <option value="Job Ready">Job Ready</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- WEEKLY GOAL -->
+            <div class="form-group">
+
+                <label for="weekly_goal">Weekly Learning Goal (Hours)</label>
+
+                <input
+                    type="number"
+                    id="weekly_goal"
+                    name="weekly_goal"
+                    value="10"
+                    min="1"
+                    required
+                >
+
+                <small>Set a realistic weekly learning target.</small>
+
+            </div>
+
+
+            <!-- LEARNING MODE -->
+            <div class="form-group">
+
+                <label>Choose Your Learning Style</label>
+
+                <div class="learning-mode-options">
+
+                    <label class="learning-mode-card">
+
+                        <input
+                            type="radio"
+                            name="learning_mode"
+                            value="flexible"
+                            {% if profile.learning_mode == "flexible" %}
+                                checked
+                            {% endif %}
+                        >
+
+                        <span class="mode-title">
+                            Flexible Learning
+                        </span>
+
+                        <span class="mode-description">
+                            Explore topics in any order.
+                            All topics will be available to you.
+                        </span>
+
+                    </label>
+
+
+                    <label class="learning-mode-card">
+
+                        <input
+                            type="radio"
+                            name="learning_mode"
+                            value="ai"
+                            {% if profile.learning_mode == "ai" %}
+                                checked
+                            {% endif %}
+                        >
+
+                        <span class="mode-title">
+                            AI Recommended Path
+                        </span>
+
+                        <span class="mode-description">
+                            Let SkillForge AI recommend the
+                            best learning sequence for you.
+                        </span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- SUBMIT -->
+            <button type="submit" class="auth-submit-btn">
+                Save & Continue
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}
